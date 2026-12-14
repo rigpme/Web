@@ -3,1023 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fab Academy MkDocs Documentation Studio</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Marked.js for clean Markdown -> HTML rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-  <!-- Google Fonts: Ubuntu & Ubuntu Mono (Material for MkDocs fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
+  <title>SHAPESHIFT M6 — Project Progress</title>
   <style>
     body {
-      font-family: 'Ubuntu', sans-serif;
+      font-family: Arial, sans-serif;
+      max-width: 780px;
+      margin: 32px auto;
+      padding: 0 16px;
+      line-height: 1.5;
     }
-    code, pre, textarea.md-editor, .font-mono {
-      font-family: 'Ubuntu Mono', monospace;
+    .save-bar {
+      margin: 16px 0 24px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
     }
-    /* Custom subtle scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .save-bar button {
+      padding: 6px 12px;
+      cursor: pointer;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
+    .save-bar input[type="text"] {
+      width: 62%;
+      padding: 6px 8px;
+      margin-left: 6px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.3);
-      border-radius: 3px;
+    .task {
+      margin: 10px 0;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.55);
-    }
-
-    /* Authentic Material for MkDocs Preview Typography & Tables */
-    .mkdocs-prose h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid #e2e8f0;
-      line-height: 1.25;
-    }
-    .mkdocs-prose h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-top: 1.85rem;
-      margin-bottom: 0.65rem;
-      line-height: 1.3;
-    }
-    .mkdocs-prose h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #334155;
-      margin-top: 1.35rem;
-      margin-bottom: 0.45rem;
-    }
-    .mkdocs-prose p {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: #334155;
-      margin-bottom: 0.95rem;
-    }
-    .mkdocs-prose ul {
-      list-style-type: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-      color: #334155;
-    }
-    .mkdocs-prose ol {
-      list-style-type: decimal;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-      color: #334155;
-    }
-    .mkdocs-prose li {
-      margin-bottom: 0.35rem;
-      line-height: 1.6;
-    }
-    .mkdocs-prose blockquote {
-      border-left: 4px solid var(--accent-color, #957dad);
-      background-color: #f8fafc;
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      color: #475569;
-      border-radius: 0 4px 4px 0;
-    }
-    .mkdocs-prose code {
-      background-color: #f1f5f9;
-      padding: 0.15rem 0.35rem;
-      border-radius: 3px;
-      font-size: 0.85em;
-      color: #0f172a;
-    }
-    .mkdocs-prose pre {
-      background-color: #f5f6f8;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
-      overflow-x: auto;
-      margin: 1rem 0;
-    }
-    .mkdocs-prose pre code {
-      background: transparent;
-      padding: 0;
-      font-size: 0.85rem;
-    }
-    .mkdocs-prose table {
+    textarea {
       width: 100%;
-      border-collapse: collapse;
-      margin: 1.15rem 0;
-      font-size: 0.875rem;
-      border: 1px solid #e2e8f0;
-    }
-    .mkdocs-prose th {
-      background-color: #f8fafc;
-      font-weight: 700;
-      text-align: left;
-      padding: 0.65rem 0.85rem;
-      border-bottom: 2px solid #cbd5e1;
-      color: #1e293b;
-    }
-    .mkdocs-prose td {
-      padding: 0.6rem 0.85rem;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-    .mkdocs-prose img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
-      margin: 1rem 0;
-    }
-    .mkdocs-prose hr {
-      border: 0;
-      border-top: 1px solid #e2e8f0;
-      margin: 1.5rem 0;
-    }
-    /* Highlight prompt placeholders visually in preview so student sees what still needs filling */
-    .prompt-placeholder {
-      background-color: #fef3c7;
-      color: #92400e;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-      font-family: 'Ubuntu Mono', monospace;
-      font-size: 0.85em;
-      border: 1px dashed #f59e0b;
+      min-height: 110px;
+      padding: 8px;
+      margin-top: 6px;
+      box-sizing: border-box;
     }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 h-screen flex flex-col overflow-hidden">
+<body>
+  <h1>SHAPESHIFT M6 — Lab Progress Tracker</h1>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 bg-slate-800 text-white px-4 py-2.5 rounded-lg shadow-xl border border-slate-600 text-xs font-medium">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastMsg">Saved</span>
+  <!-- Save Link Controls -->
+  <div class="save-bar">
+    <button type="button" onclick="copySaveLink()">Copy Save Link</button>
+    <input
+      id="saveLinkBox"
+      type="text"
+      readonly
+      placeholder="Click Copy Save Link to generate your progress URL"
+    />
+    <div id="saveStatus" style="margin-top: 8px; font-size: 0.9em;"></div>
   </div>
 
-  <!-- Confirm Reset Modal (No window.confirm()) -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-md w-full p-5 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Reset to Blank Student Templates?</h3>
-      <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-        This will clear your current typed text and uploaded photos back to the starter Fab Academy prompt templates.
-      </p>
-      <div class="mt-5 flex justify-end gap-2">
-        <button onclick="closeResetModal()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-xs font-medium cursor-pointer">
-          Cancel
-        </button>
-        <button onclick="confirmResetTemplates()" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">
-          Yes, Reset Templates
-        </button>
-      </div>
-    </div>
+  <!-- Sample Checklist Items -->
+  <h2>Checklist</h2>
+  <div class="task">
+    <label><input type="checkbox" id="chk-wokwi-servos" /> Wokwi 3-servo lock test working (D2)</label>
+  </div>
+  <div class="task">
+    <label><input type="checkbox" id="chk-motor-pins" /> Motor pins mapped (D0, D1, D3, D7, D10)</label>
+  </div>
+  <div class="task">
+    <label><input type="checkbox" id="chk-kicad-schematic" /> KiCad schematic finished</label>
+  </div>
+  <div class="task">
+    <label><input type="checkbox" id="chk-pcb-milled" /> PCB milled and soldered</label>
   </div>
 
-  <!-- STUDIO TOP BAR -->
-  <header class="bg-slate-950 border-b border-slate-800 px-3 sm:px-5 h-14 flex items-center justify-between gap-3 shrink-0">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-7 h-7 rounded bg-[#957dad] flex items-center justify-center text-white font-bold text-sm shrink-0">
-        FA
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-sm font-bold text-white truncate">Fab Academy MkDocs Documentation Studio</h1>
-        <p class="text-[11px] text-slate-400 truncate hidden sm:block">Write in your own words • Upload your sketches • Export clean MkDocs site</p>
-      </div>
-    </div>
-
-    <!-- Mobile View Switcher (Editor vs Live Preview) -->
-    <div class="flex md:hidden bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
-      <button id="mobTabEdit" onclick="setMobilePane('edit')" class="px-2.5 py-1 rounded bg-slate-700 text-white font-bold">Editor</button>
-      <button id="mobTabPrev" onclick="setMobilePane('preview')" class="px-2.5 py-1 rounded text-slate-300">Preview</button>
-    </div>
-
-    <!-- Export & Utility Buttons -->
-    <div class="flex items-center gap-2 shrink-0">
-      <span id="saveStatus" class="text-[11px] text-emerald-400 hidden lg:inline mr-1">Auto-saved locally</span>
-
-      <button onclick="openResetModal()" title="Reset to blank starter templates" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition cursor-pointer hidden sm:inline-flex items-center gap-1">
-        <span>Reset</span>
-      </button>
-
-      <button onclick="exportMarkdownBundle()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs font-medium transition cursor-pointer inline-flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        <span class="hidden sm:inline">Export .md + mkdocs.yml</span>
-        <span class="sm:hidden">.md</span>
-      </button>
-
-      <button onclick="exportStandaloneHTML()" class="px-3 py-1.5 rounded bg-[#957dad] hover:bg-[#82699b] text-white text-xs font-bold shadow transition cursor-pointer inline-flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-        <span>Export Website (.html)</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
-  <div class="flex-1 flex min-h-0 overflow-hidden">
-
-    <!-- =================================================================== -->
-    <!-- LEFT PANE: STUDENT MARKDOWN EDITOR & PHOTO UPLOADER                 -->
-    <!-- =================================================================== -->
-    <section id="editorPane" class="w-full md:w-[46%] lg:w-[43%] bg-slate-900 border-r border-slate-800 flex flex-col min-h-0">
-
-      <!-- 1. Site Metadata Settings (Collapsible) -->
-      <div class="bg-slate-950/60 border-b border-slate-800 p-3">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Your Site Details</span>
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
-            <span>Theme Color:</span>
-            <input id="metaColor" type="color" value="#957dad" oninput="updateMetadata()" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0" />
-          </label>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="metaStudent" type="text" oninput="updateMetadata()" placeholder="Your Full Name" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#957dad]" />
-          <input id="metaProject" type="text" oninput="updateMetadata()" placeholder="Project Name (e.g. SHAPESHIFT M6)" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#957dad]" />
-          <input id="metaLab" type="text" oninput="updateMetadata()" placeholder="School / Lab (e.g. DGI Fab Lab)" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#957dad]" />
-        </div>
-      </div>
-
-      <!-- 2. Page Selector Tabs -->
-      <div class="bg-slate-900 border-b border-slate-800 px-3 pt-2 flex items-center gap-1 overflow-x-auto shrink-0">
-        <button onclick="selectDocPage('index')" data-doc-btn="index" class="doc-btn px-3 py-1.5 rounded-t text-xs font-bold bg-slate-800 text-white border-t border-x border-slate-700 whitespace-nowrap cursor-pointer">
-          index.md (Home &amp; Idea)
-        </button>
-        <button onclick="selectDocPage('proposal')" data-doc-btn="proposal" class="doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
-          proposal.md (Proposal)
-        </button>
-        <button onclick="selectDocPage('applications')" data-doc-btn="applications" class="doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
-          applications.md (10 Questions)
-        </button>
-        <button onclick="selectDocPage('design')" data-doc-btn="design" class="doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
-          design-plan.md (CAD &amp; Circuit)
-        </button>
-      </div>
-
-      <!-- 3. Markdown Formatting & Photo Upload Toolbar -->
-      <div class="bg-slate-800 border-b border-slate-700 px-3 py-1.5 flex flex-wrap items-center gap-1.5 shrink-0">
-        <button onclick="insertMarkdown('## Heading\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer" title="Insert Heading">H2</button>
-        <button onclick="insertMarkdown('### Subheading\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer" title="Insert Subheading">H3</button>
-        <button onclick="insertMarkdown('**bold text**')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer" title="Bold">B</button>
-        <button onclick="insertMarkdown('- List item 1\n- List item 2\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 cursor-pointer" title="Bullet List">• List</button>
-        <button onclick="insertMarkdown('| Part | Purpose | Cost |\n| :--- | :--- | :--- |\n| Item 1 | Description | $0.00 |\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 cursor-pointer" title="Insert Table">Table</button>
-        <button onclick="insertMarkdown('```cpp\n// paste your code here\n```\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-mono text-slate-200 cursor-pointer" title="Code Block">&lt;/&gt;</button>
-
-        <div class="h-4 w-[1px] bg-slate-600 mx-0.5"></div>
-
-        <!-- Real Photo / Sketch Uploader -->
-        <label class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-          <span>+ Upload Sketch / CAD Photo</span>
-          <input id="imageUploadInput" type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
-        </label>
-      </div>
-
-      <!-- Uploaded Media Strip (Shows thumbnails of uploaded sketches/CAD screenshots) -->
-      <div id="mediaStrip" class="hidden bg-slate-950 border-b border-slate-800 px-3 py-2 flex items-center gap-2 overflow-x-auto shrink-0">
-        <span class="text-[11px] text-slate-400 shrink-0">Uploaded Images:</span>
-        <div id="mediaThumbnails" class="flex items-center gap-2"></div>
-      </div>
-
-      <!-- 4. Distraction-Free Markdown Textarea -->
-      <div class="flex-1 flex flex-col min-h-0 relative">
-        <textarea id="markdownTextarea" oninput="handleEditorInput()" spellcheck="true" placeholder="Write your documentation in your own words here..." class="md-editor flex-1 w-full bg-slate-900 text-slate-100 p-4 text-sm leading-relaxed resize-none focus:outline-none"></textarea>
-      </div>
-
-      <!-- Bottom Helper Tip -->
-      <div class="bg-slate-950 border-t border-slate-800 px-3 py-2 text-[11px] text-slate-400 flex items-center justify-between shrink-0">
-        <span>Tip: Replace all <span class="text-amber-400 font-mono">[bracketed prompts]</span> with your own sentences.</span>
-        <span id="wordCount" class="font-mono text-slate-500">0 words</span>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- RIGHT PANE: LIVE MATERIAL FOR MKDOCS PREVIEW                        -->
-    <!-- =================================================================== -->
-    <section id="previewPane" class="hidden md:flex flex-1 flex-col bg-white text-slate-800 min-h-0 overflow-hidden">
-
-      <!-- Authentic Material for MkDocs Preview Header -->
-      <div id="prevHeader" style="background-color: #957dad;" class="text-white px-4 h-12 flex items-center justify-between shadow-sm shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"></path>
-          </svg>
-          <span id="prevHeaderTitle" class="font-bold text-sm truncate">
-            Student Name - Fab Academy
-          </span>
-        </div>
-        <span class="text-[11px] bg-black/20 px-2 py-0.5 rounded font-mono shrink-0">
-          Live MkDocs Preview
-        </span>
-      </div>
-
-      <!-- MkDocs Navigation Tabs Bar -->
-      <div id="prevSubHeader" style="background-color: #957dad; filter: brightness(0.92);" class="text-white px-4 flex items-center gap-4 text-xs font-medium shrink-0 overflow-x-auto">
-        <button onclick="selectDocPage('index')" class="py-2 border-b-2 border-white/90 whitespace-nowrap cursor-pointer">Home</button>
-        <button onclick="selectDocPage('proposal')" class="py-2 border-b-2 border-transparent hover:border-white/60 whitespace-nowrap cursor-pointer">Final Project Proposal</button>
-        <button onclick="selectDocPage('applications')" class="py-2 border-b-2 border-transparent hover:border-white/60 whitespace-nowrap cursor-pointer">Applications &amp; Implications</button>
-        <button onclick="selectDocPage('design')" class="py-2 border-b-2 border-transparent hover:border-white/60 whitespace-nowrap cursor-pointer">Design &amp; Fabrication Plan</button>
-      </div>
-
-      <!-- MkDocs 3-Column Body (Left Nav + Center Content + Right TOC) -->
-      <div id="previewScrollContainer" class="flex-1 overflow-y-auto flex">
-
-        <!-- Left Navigation Sidebar (MkDocs Style) -->
-        <aside class="hidden lg:block w-52 shrink-0 border-r border-slate-200 p-4 text-xs">
-          <div id="prevSidebarProject" class="font-bold text-slate-800 mb-3">
-            SHAPESHIFT M6
-          </div>
-          <ul class="space-y-1.5 text-slate-600">
-            <li><button onclick="selectDocPage('index')" data-prev-nav="index" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Home &amp; Idea</button></li>
-            <li><button onclick="selectDocPage('proposal')" data-prev-nav="proposal" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Final Project Proposal</button></li>
-            <li><button onclick="selectDocPage('applications')" data-prev-nav="applications" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Applications &amp; Implications</button></li>
-            <li><button onclick="selectDocPage('design')" data-prev-nav="design" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Design &amp; Fabrication Plan</button></li>
-          </ul>
-        </aside>
-
-        <!-- Center Markdown Article -->
-        <div class="flex-1 min-w-0 px-6 sm:px-10 py-7 max-w-3xl">
-          <article id="previewArticle" class="mkdocs-prose">
-            <!-- Rendered Markdown appears here -->
-          </article>
-
-          <hr class="my-8 border-slate-200" />
-          <footer class="text-xs text-slate-500 flex flex-wrap justify-between gap-2 pb-6">
-            <span id="prevFooterCopy">Copyright 2026 Student Name - Creative Commons Attribution Non Commercial</span>
-            <span>Made with Material for MkDocs</span>
-          </footer>
-        </div>
-
-        <!-- Right Table of Contents Sidebar -->
-        <aside class="hidden xl:block w-48 shrink-0 p-5 text-xs">
-          <div class="border-l border-slate-200 pl-3">
-            <div class="font-bold text-slate-800 mb-2">Table of contents</div>
-            <ul id="prevToc" class="space-y-1.5 text-slate-600"></ul>
-          </div>
-        </aside>
-
-      </div>
-    </section>
-
-  </div>
+  <!-- Lab Notes -->
+  <h2>Lab Notes</h2>
+  <textarea id="lab-notes" placeholder="Write notes before switching school laptops..."></textarea>
 
   <script>
-    // =========================================================================
-    // 1. STARTER STUDENT TEMPLATES (Guiding prompts, NOT AI-written prose)
-    // =========================================================================
-    const DEFAULT_DATA = {
-      meta: {
-        studentName: '',
-        projectTitle: 'SHAPESHIFT M6',
-        labName: 'DGI Fab Lab',
-        accentColor: '#957dad'
-      },
-      images: {}, // { "img_1": "data:image/png;base64,..." }
-      pages: {
-        index: `# Welcome to My Fab Academy Selection Site
+    function collectProgress() {
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]')).map((el, i) => ({
+        id: el.id || `cb_${i}`,
+        checked: el.checked
+      }));
 
-Hi! I am **[Write your name here]**, a student at **[Write your school/lab name]**. This site documents my final project idea for Fab Academy selection.
+      const fields = Array.from(document.querySelectorAll('input[type="text"]:not(#saveLinkBox), textarea')).map((el, i) => ({
+        id: el.id || `field_${i}`,
+        value: el.value
+      }));
 
-## Why I Chose This Project
-
-[Write 3–4 sentences in your own words explaining why you are excited about spherical robots that can separate and join together. Mention what inspired you and what problem you want to solve.]
-
-## My Idea in Simple Words
-
-My project is called **SHAPESHIFT M6**. It is a set of small spherical robots (balls) that have two modes:
-
-1. **Separated Mode (Exploring):** [Explain in your own words what each ball does when rolling alone—for example, checking temperature, light, or exploring tight spaces.]
-2. **Assembled Mode (Working Together):** [Explain in your own words what happens when the balls connect together—for example, pushing a heavier object or crossing a step.]
-
-## My Initial Sketch
-
-[Click "+ Upload Sketch / CAD Photo" in the toolbar above to insert a photo of your hand-drawn notebook sketch here!]
-`,
-
-        proposal: `# Final Project Proposal
-
-## 1. What Problem Am I Solving?
-
-[Write 2–3 sentences about why a single fixed-shape robot struggles to both fit into tight spaces and push heavy objects.]
-
-## 2. How Each Robot Ball Works
-
-Each 150 mm spherical module has three main parts that I will design and make:
-
-- **Outer Shell & Docking Ring:** [Describe your 3D-printed sphere halves and the 6 connection ports around the middle.]
-- **Internal Drive System:** [Describe how two small motors and wheels inside the ball make it roll like a hamster ball.]
-- **Magnetic + Servo Lock:** [Explain why magnets alone slip apart, and how a small servo hook will lock two balls together.]
-
-## 3. My Spiral Development Plan (Step-by-Step)
-
-Because building 6 robots at once is risky, I will build my project in 4 small stages:
-
-- **Spiral 1 (One Rolling Ball):** Build 1 sphere, mill 1 custom circuit board, and get it rolling and sending sensor data over Wi-Fi.
-- **Spiral 2 (Docking Test Pair):** Print 1 male port and 1 female servo-locking port and test if they hold together when pulled.
-- **Spiral 3 (Two Balls Connecting):** Build a second ball and use an overhead webcam to guide the two balls to dock automatically.
-- **Spiral 4 (Full 6-Ball Swarm):** Build all 6 balls and test both exploring and pushing a payload together.
-`,
-
-        applications: `# Applications & Implications
-
-Here are my answers to the 10 Fab Academy final project planning questions:
-
-## 1. What will it do?
-[Write in your own words what SHAPESHIFT M6 will do in both separated mode and connected mode.]
-
-## 2. Who's done what beforehand?
-[Mention 1 or 2 similar projects you researched, such as MIT M-Blocks or BB-8 style rolling robots, and how your project is different.]
-
-## 3. What will you design?
-- [List the 3D parts you will model in Fusion 360]
-- [List the 2D parts you will laser cut]
-- [List the custom circuit board you will design in KiCad]
-- [List the code you will write]
-
-## 4. What materials and components will be used?
-
-| Component / Material | Purpose |
-| :--- | :--- |
-| PLA / PETG Filament | 3D printing the outer sphere shells and docking ports |
-| 3 mm Acrylic Sheet | Laser-cutting the internal chassis plate |
-| ESP32-C3 Microcontroller | Main processor with Wi-Fi / ESP-NOW communication |
-| 2× N20 Geared Motors | Driving the internal wheels |
-| MG90S Micro Servo | Locking the mechanical hook inside the docking port |
-| N52 Neodymium Magnets | Pulling the docking ports together |
-| [Add any sensor you plan to use] | [What does it measure?] |
-
-## 5. Where will they come from?
-[State which materials come from your school Fab Lab inventory and which motors/sensors will be ordered from local/online suppliers.]
-
-## 6. How much will they cost?
-
-| Item | Quantity | Estimated Cost (USD) |
-| :--- | :--- | :--- |
-| Microcontroller & PCB components | 1 set | $[Enter cost] |
-| Motors, wheels & servo | 1 set | $[Enter cost] |
-| Battery & voltage regulators | 1 set | $[Enter cost] |
-| 3D printing filament & acrylic | 1 set | $[Enter cost] |
-| **Total for 1 Module** | **1** | **$[Total]** |
-
-## 7. What parts and systems will be made?
-[List the physical parts and electronic boards you will fabricate yourself rather than buy off-the-shelf.]
-
-## 8. What processes will be used?
-- **3D Design & Printing:** Fusion 360 + Prusa 3D printer
-- **2D Cutting:** Laser cutter for acrylic internal frame
-- **Electronics Production:** KiCad + Roland SRM-20 PCB milling + soldering
-- **Programming:** Arduino / C++ for the robot + Python OpenCV for camera tracking
-
-## 9. What questions need to be answered?
-1. [Example: How heavy does the battery counterweight need to be so the inner frame doesn't flip upside down?]
-2. [Add another technical question you need to test]
-3. [Add a third question]
-
-## 10. How will it be evaluated?
-[Explain how your teacher and evaluators will know your project succeeded—for example: 1 ball rolls reliably, 2 ports lock without slipping, and multiple balls push a block together.]
-`,
-
-        design: `# Design & Fabrication Plan
-
-## 1. 3D CAD Design (Fusion 360)
-
-[Upload a screenshot of your Fusion 360 3D model here using the "+ Upload Sketch / CAD Photo" button!]
-
-### Key Measurements I Planned
-- **Sphere Outer Diameter:** 150 mm (3 mm wall thickness)
-- **Shell Split Line:** Moved 22 mm above the center so the top cap can open without removing the 6 docking ports.
-- **Internal Frame Diameter:** 114 mm (leaves 3 mm gap inside the sphere so it doesn't rub).
-
-[Write 2–3 sentences describing what you already tried in Fusion 360 and what changes you plan to make next.]
-
-## 2. Electronics & Custom PCB Plan (KiCad)
-
-For Fab Academy, I will design and mill my own circuit board instead of using a pre-made Arduino board.
-
-- **Brain:** ESP32-C3 (chosen because it is small and has built-in Wi-Fi / ESP-NOW).
-- **Motor Driver:** TB6612FNG (controls the two N20 drive motors forward and backward).
-- **Power:** 2S 7.4V LiPo battery at the bottom of the frame (also acts as a low weight to keep the robot upright).
-
-[Upload a sketch or block diagram of your wiring connections here.]
-
-## 3. What I Need to Learn Next
-
-- [List 2 or 3 skills you are looking forward to learning during Fab Academy, such as PCB milling on the SRM-20 or programming ESP-NOW.]
-`
-      }
-    };
-
-    const STORAGE_KEY = 'fab_academy_mkdocs_studio_v1';
-    let appState = loadState();
-    let currentDocKey = 'index';
-
-    // =========================================================================
-    // 2. STATE PERSISTENCE (LocalStorage)
-    // =========================================================================
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            meta: { ...DEFAULT_DATA.meta, ...(parsed.meta || {}) },
-            images: parsed.images || {},
-            pages: { ...DEFAULT_DATA.pages, ...(parsed.pages || {}) }
-          };
-        }
-      } catch (e) {
-        console.warn('Could not load saved state:', e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      return { checkboxes, fields };
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        const statusEl = document.getElementById('saveStatus');
-        if (statusEl) {
-          statusEl.textContent = 'Saved just now';
-          clearTimeout(window._saveLabelTimer);
-          window._saveLabelTimer = setTimeout(() => {
-            statusEl.textContent = 'Auto-saved locally';
-          }, 1500);
-        }
-      } catch (e) {
-        showToast('Storage full—consider using smaller compressed images.');
-      }
-    }
+    function applyProgress(data) {
+      if (!data) return;
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      t.classList.remove('hidden');
-      t.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        t.classList.add('hidden');
-        t.classList.remove('flex');
-      }, 2600);
-    }
-
-    // =========================================================================
-    // 3. EDITOR & LIVE PREVIEW RENDERING
-    // =========================================================================
-    function updateMetadata() {
-      appState.meta.studentName = document.getElementById('metaStudent').value;
-      appState.meta.projectTitle = document.getElementById('metaProject').value;
-      appState.meta.labName = document.getElementById('metaLab').value;
-      appState.meta.accentColor = document.getElementById('metaColor').value;
-      saveState();
-      renderPreview();
-    }
-
-    function selectDocPage(pageKey) {
-      currentDocKey = pageKey;
-
-      // Update Editor Tabs
-      document.querySelectorAll('.doc-btn').forEach(btn => {
-        if (btn.dataset.docBtn === pageKey) {
-          btn.className = 'doc-btn px-3 py-1.5 rounded-t text-xs font-bold bg-slate-800 text-white border-t border-x border-slate-700 whitespace-nowrap cursor-pointer';
-        } else {
-          btn.className = 'doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer';
-        }
+      const allCb = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      (data.checkboxes || []).forEach((item, i) => {
+        const target = item.id ? document.getElementById(item.id) || allCb[i] : allCb[i];
+        if (target) target.checked = Boolean(item.checked);
       });
 
-      // Update Preview Left Sidebar highlight
-      document.querySelectorAll('.prev-nav-item').forEach(btn => {
-        if (btn.dataset.prevNav === pageKey) {
-          btn.style.color = appState.meta.accentColor;
-          btn.classList.add('font-bold', 'bg-slate-100');
-        } else {
-          btn.style.color = '';
-          btn.classList.remove('font-bold', 'bg-slate-100');
-        }
-      });
-
-      const textarea = document.getElementById('markdownTextarea');
-      textarea.value = appState.pages[pageKey] || '';
-      updateWordCount();
-      renderPreview();
-      document.getElementById('previewScrollContainer').scrollTo({ top: 0 });
-    }
-
-    function handleEditorInput() {
-      const val = document.getElementById('markdownTextarea').value;
-      appState.pages[currentDocKey] = val;
-      updateWordCount();
-      saveState();
-      renderPreview();
-    }
-
-    function updateWordCount() {
-      const text = (appState.pages[currentDocKey] || '').trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      document.getElementById('wordCount').textContent = `${words} words`;
-    }
-
-    function insertMarkdown(snippet) {
-      const ta = document.getElementById('markdownTextarea');
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      const before = ta.value.substring(0, start);
-      const after = ta.value.substring(end);
-      ta.value = before + snippet + after;
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = start + snippet.length;
-      handleEditorInput();
-    }
-
-    // Resolve custom `media://img_id` tokens into embedded data URLs for preview & export
-    function resolveMediaTokens(mdText, forExport = false) {
-      let resolved = mdText.replace(/media:\/\/(img_[a-zA-Z0-9_]+)/g, (match, imgId) => {
-        return appState.images[imgId] || match;
-      });
-      return resolved;
-    }
-
-    function renderPreview() {
-      const student = appState.meta.studentName.trim() || 'Your Name';
-      const project = appState.meta.projectTitle.trim() || 'SHAPESHIFT M6';
-      const lab = appState.meta.labName.trim() || 'Fab Lab';
-      const color = appState.meta.accentColor || '#957dad';
-
-      // Apply theme color
-      document.documentElement.style.setProperty('--accent-color', color);
-      document.getElementById('prevHeader').style.backgroundColor = color;
-      document.getElementById('prevSubHeader').style.backgroundColor = color;
-      document.getElementById('prevHeaderTitle').textContent = `${student} - Fab Academy (${lab})`;
-      document.getElementById('prevSidebarProject').textContent = project;
-      document.getElementById('prevFooterCopy').textContent = `Copyright 2026 ${student} - Creative Commons Attribution Non Commercial`;
-
-      // Convert Markdown to HTML
-      const rawMd = appState.pages[currentDocKey] || '';
-      const resolvedMd = resolveMediaTokens(rawMd);
-      let html = marked.parse(resolvedMd);
-
-      // Visually highlight [bracketed prompt guides] in preview only
-      html = html.replace(/\[([^\]]+)\]/g, '<span class="prompt-placeholder">[$1]</span>');
-
-      const articleEl = document.getElementById('previewArticle');
-      articleEl.innerHTML = html;
-
-      // Build Right-Side Table of Contents from H2 headings
-      const tocEl = document.getElementById('prevToc');
-      tocEl.innerHTML = '';
-      articleEl.querySelectorAll('h2').forEach((h2, idx) => {
-        const id = 'sec-' + idx;
-        h2.id = id;
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = '#' + id;
-        a.textContent = h2.textContent;
-        a.className = 'block hover:underline leading-snug';
-        a.style.color = '#475569';
-        li.appendChild(a);
-        tocEl.appendChild(li);
+      const allFields = Array.from(document.querySelectorAll('input[type="text"]:not(#saveLinkBox), textarea'));
+      (data.fields || []).forEach((item, i) => {
+        const target = item.id ? document.getElementById(item.id) || allFields[i] : allFields[i];
+        if (target) target.value = item.value || "";
       });
     }
 
-    // =========================================================================
-    // 4. PHOTO / SKETCH UPLOADER (Resizes & embeds cleanly)
-    // =========================================================================
-    function handleImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          // Resize large photos to max 1100px wide so HTML file stays fast and lightweight
-          const maxW = 1100;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxW) {
-            h = Math.round((h * maxW) / w);
-            w = maxW;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.84);
-          const imgId = 'img_' + Date.now();
-          appState.images[imgId] = compressedDataUrl;
-
-          const cleanLabel = file.name.replace(/\.[^/.]+$/, '');
-          insertMarkdown(`\n![${cleanLabel}](media://${imgId})\n*Figure: ${cleanLabel}*\n`);
-          renderMediaStrip();
-          saveState();
-          showToast(`Inserted "${file.name}" into page!`);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
+    function encodeState(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = "";
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
-    function renderMediaStrip() {
-      const keys = Object.keys(appState.images);
-      const strip = document.getElementById('mediaStrip');
-      const container = document.getElementById('mediaThumbnails');
-
-      if (keys.length === 0) {
-        strip.classList.add('hidden');
-        return;
-      }
-
-      strip.classList.remove('hidden');
-      container.innerHTML = '';
-      keys.forEach((id, index) => {
-        const btn = document.createElement('button');
-        btn.className = 'flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2 py-1 text-[11px] text-slate-200 shrink-0 cursor-pointer';
-        btn.title = 'Click to insert this image again';
-        btn.innerHTML = `<img src="${appState.images[id]}" class="w-5 h-5 object-cover rounded" /><span>Image #${index + 1}</span>`;
-        btn.onclick = () => insertMarkdown(`\n![Sketch ${index + 1}](media://${id})\n`);
-        container.appendChild(btn);
-      });
+    function decodeState(encoded) {
+      let base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+      while (base64.length % 4) base64 += "=";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
     }
 
-    // =========================================================================
-    // 5. MOBILE PANE SWITCHER & RESET MODAL
-    // =========================================================================
-    function setMobilePane(pane) {
-      const ed = document.getElementById('editorPane');
-      const pr = document.getElementById('previewPane');
-      const tabE = document.getElementById('mobTabEdit');
-      const tabP = document.getElementById('mobTabPrev');
+    function copySaveLink() {
+      const status = document.getElementById("saveStatus");
+      const box = document.getElementById("saveLinkBox");
+      const encoded = encodeState(collectProgress());
 
-      if (pane === 'edit') {
-        ed.classList.remove('hidden');
-        pr.classList.add('hidden');
-        pr.classList.remove('flex');
-        tabE.className = 'px-2.5 py-1 rounded bg-slate-700 text-white font-bold';
-        tabP.className = 'px-2.5 py-1 rounded text-slate-300';
+      window.location.hash = "save=" + encoded;
+      const fullUrl = window.location.href;
+      box.value = fullUrl;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(() => {
+          status.textContent = "Copied! Paste this link into a note or message so you can open it on another laptop.";
+        }).catch(() => {
+          box.select();
+          status.textContent = "Link ready — press Ctrl+C / Cmd+C to copy.";
+        });
       } else {
-        ed.classList.add('hidden');
-        pr.classList.remove('hidden');
-        pr.classList.add('flex');
-        tabP.className = 'px-2.5 py-1 rounded bg-slate-700 text-white font-bold';
-        tabE.className = 'px-2.5 py-1 rounded text-slate-300';
-        renderPreview();
+        box.select();
+        status.textContent = "Link ready — press Ctrl+C / Cmd+C to copy.";
       }
     }
 
-    function openResetModal() {
-      document.getElementById('resetModal').classList.remove('hidden');
-      document.getElementById('resetModal').classList.add('flex');
-    }
-
-    function closeResetModal() {
-      document.getElementById('resetModal').classList.add('hidden');
-      document.getElementById('resetModal').classList.remove('flex');
-    }
-
-    function confirmResetTemplates() {
-      localStorage.removeItem(STORAGE_KEY);
-      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      syncInputsFromState();
-      selectDocPage('index');
-      renderMediaStrip();
-      closeResetModal();
-      showToast('Reset to starter templates');
-    }
-
-    // =========================================================================
-    // 6. EXPORT 1: CLEAN STANDALONE MATERIAL FOR MKDOCS WEBSITE (.html)
-    // =========================================================================
-    function exportStandaloneHTML() {
-      const student = appState.meta.studentName.trim() || 'Fab Academy Student';
-      const project = appState.meta.projectTitle.trim() || 'SHAPESHIFT M6';
-      const lab = appState.meta.labName.trim() || 'Fab Lab';
-      const color = appState.meta.accentColor || '#957dad';
-
-      const pageMeta = [
-        { key: 'index', label: 'Home' },
-        { key: 'proposal', label: 'Final Project Proposal' },
-        { key: 'applications', label: 'Applications & Implications' },
-        { key: 'design', label: 'Design & Fabrication Plan' }
-      ];
-
-      // Render all 4 pages to clean HTML (without editor UI or studio branding)
-      const renderedSections = pageMeta.map((p, idx) => {
-        const md = resolveMediaTokens(appState.pages[p.key] || '');
-        const bodyHtml = marked.parse(md);
-        const hiddenClass = idx === 0 ? '' : 'hidden';
-        return `<article id="page-${p.key}" class="doc-section ${hiddenClass} mkdocs-prose">${bodyHtml}</article>`;
-      }).join('\n');
-
-      const standaloneDoc = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(project)} - ${escapeHtml(student)} - Fab Academy</title>
-  <script src="https://cdn.tailwindcss.com"><\/script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Ubuntu', sans-serif; color: #2e303e; background: #fff; }
-    code, pre { font-family: 'Ubuntu Mono', monospace; }
-    .mkdocs-prose h1 { font-size: 2.1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.85rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e2e8f0; }
-    .mkdocs-prose h2 { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-top: 2rem; margin-bottom: 0.7rem; }
-    .mkdocs-prose h3 { font-size: 1.15rem; font-weight: 700; color: #334155; margin-top: 1.4rem; margin-bottom: 0.5rem; }
-    .mkdocs-prose p { font-size: 0.98rem; line-height: 1.7; color: #334155; margin-bottom: 1rem; }
-    .mkdocs-prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; line-height: 1.65; }
-    .mkdocs-prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; line-height: 1.65; }
-    .mkdocs-prose li { margin-bottom: 0.35rem; }
-    .mkdocs-prose blockquote { border-left: 4px solid ${color}; background: #f8fafc; padding: 0.8rem 1rem; margin: 1rem 0; color: #475569; }
-    .mkdocs-prose pre { background: #f5f6f8; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
-    .mkdocs-prose code { background: #f1f5f9; padding: 0.15rem 0.35rem; border-radius: 3px; font-size: 0.88em; }
-    .mkdocs-prose pre code { background: transparent; padding: 0; }
-    .mkdocs-prose table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.9rem; border: 1px solid #e2e8f0; }
-    .mkdocs-prose th { background: #f8fafc; font-weight: 700; text-align: left; padding: 0.7rem 0.9rem; border-bottom: 2px solid #cbd5e1; }
-    .mkdocs-prose td { padding: 0.65rem 0.9rem; border-bottom: 1px solid #e2e8f0; }
-    .mkdocs-prose img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; margin: 1rem 0; }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-  <header style="background-color: ${color};" class="sticky top-0 z-30 text-white shadow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 font-bold text-sm sm:text-base truncate">
-        <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
-        <span class="truncate">${escapeHtml(student)} - Fab Academy (${escapeHtml(lab)})</span>
-      </div>
-    </div>
-    <nav style="background-color: ${color}; filter: brightness(0.92);" class="border-t border-white/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-4 text-xs sm:text-sm font-medium overflow-x-auto">
-        ${pageMeta.map((p, i) => `<button onclick="showSection('${p.key}')" data-tab="${p.key}" class="tab-btn py-2.5 border-b-2 ${i === 0 ? 'border-white font-bold' : 'border-transparent text-white/85 hover:text-white'} whitespace-nowrap cursor-pointer">${p.label}</button>`).join('')}
-      </div>
-    </nav>
-  </header>
-
-  <div class="flex-1 max-w-7xl w-full mx-auto flex">
-    <aside class="hidden md:block w-60 shrink-0 border-r border-slate-200 p-5 text-sm">
-      <div class="font-bold text-slate-900 mb-3">${escapeHtml(project)}</div>
-      <ul class="space-y-1.5 text-slate-600">
-        ${pageMeta.map((p, i) => `<li><button onclick="showSection('${p.key}')" data-side="${p.key}" class="side-btn w-full text-left px-2.5 py-1.5 rounded ${i === 0 ? 'bg-slate-100 font-bold text-slate-900' : 'hover:bg-slate-50'} cursor-pointer">${p.label}</button></li>`).join('')}
-      </ul>
-    </aside>
-
-    <main class="flex-1 min-w-0 px-5 sm:px-10 py-8 max-w-3xl">
-      ${renderedSections}
-    </main>
-
-    <aside class="hidden lg:block w-52 shrink-0 p-6 text-xs">
-      <div class="border-l border-slate-200 pl-3 sticky top-24">
-        <div class="font-bold text-slate-800 mb-2">Table of contents</div>
-        <ul id="tocList" class="space-y-1.5 text-slate-600"></ul>
-      </div>
-    </aside>
-  </div>
-
-  <footer class="bg-slate-900 text-slate-300 text-xs py-5 px-6 mt-12">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
-      <span>Copyright 2026 ${escapeHtml(student)} - Creative Commons Attribution Non Commercial</span>
-      <span>Made with Material for MkDocs</span>
-    </div>
-  </footer>
-
-  <script>
-    function showSection(key) {
-      document.querySelectorAll('.doc-section').forEach(s => s.classList.add('hidden'));
-      const active = document.getElementById('page-' + key);
-      if (active) active.classList.remove('hidden');
-
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        if (b.dataset.tab === key) { b.classList.add('border-white', 'font-bold'); b.classList.remove('border-transparent', 'text-white/85'); }
-        else { b.classList.remove('border-white', 'font-bold'); b.classList.add('border-transparent', 'text-white/85'); }
-      });
-
-      document.querySelectorAll('.side-btn').forEach(b => {
-        if (b.dataset.side === key) { b.classList.add('bg-slate-100', 'font-bold', 'text-slate-900'); }
-        else { b.classList.remove('bg-slate-100', 'font-bold', 'text-slate-900'); }
-      });
-
-      const toc = document.getElementById('tocList');
-      toc.innerHTML = '';
-      active.querySelectorAll('h2').forEach((h, i) => {
-        h.id = 'h-' + i;
-        const li = document.createElement('li');
-        li.innerHTML = '<a href="#h-' + i + '" class="hover:underline">' + h.textContent + '</a>';
-        toc.appendChild(li);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    window.onload = () => showSection('index');
-  <\/script>
-</body>
-</html>`;
-
-      const safeFilename = (project.replace(/[^a-z0-9]/gi, '_') || 'FabAcademy_Project') + '_Documentation.html';
-      triggerDownload(standaloneDoc, safeFilename, 'text/html;charset=utf-8');
-      showToast('Exported clean standalone website!');
-    }
-
-    // =========================================================================
-    // 7. EXPORT 2: RAW MARKDOWN FILES + mkdocs.yml FOR GITLAB
-    // =========================================================================
-    function exportMarkdownBundle() {
-      const student = appState.meta.studentName.trim() || 'Fab Academy Student';
-      const project = appState.meta.projectTitle.trim() || 'SHAPESHIFT M6';
-      const color = appState.meta.accentColor || '#957dad';
-
-      const mkdocsYml = `site_name: ${student} - Fab Academy
-site_description: Fab Academy Final Project Documentation - ${project}
-site_author: ${student}
-
-theme:
-  name: material
-  font:
-    text: Ubuntu
-    code: Ubuntu Mono
-  palette:
-    primary: custom
-  features:
-    - navigation.tabs
-    - navigation.instant
-
-nav:
-  - Home: index.md
-  - Final Project Proposal: proposal.md
-  - Applications & Implications: applications.md
-  - Design & Fabrication Plan: design-plan.md
-`;
-
-      const combinedMarkdownPack = `====================================================================
-FILE 1: mkdocs.yml
-====================================================================
-${mkdocsYml}
-
-====================================================================
-FILE 2: docs/index.md
-====================================================================
-${appState.pages.index}
-
-====================================================================
-FILE 3: docs/proposal.md
-====================================================================
-${appState.pages.proposal}
-
-====================================================================
-FILE 4: docs/applications.md
-====================================================================
-${appState.pages.applications}
-
-====================================================================
-FILE 5: docs/design-plan.md
-====================================================================
-${appState.pages.design}
-`;
-
-      triggerDownload(combinedMarkdownPack, 'FabAcademy_MkDocs_Source_Files.txt', 'text/plain;charset=utf-8');
-      showToast('Downloaded mkdocs.yml + Markdown source files!');
-    }
-
-    function triggerDownload(content, filename, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function syncInputsFromState() {
-      document.getElementById('metaStudent').value = appState.meta.studentName || '';
-      document.getElementById('metaProject').value = appState.meta.projectTitle || 'SHAPESHIFT M6';
-      document.getElementById('metaLab').value = appState.meta.labName || 'DGI Fab Lab';
-      document.getElementById('metaColor').value = appState.meta.accentColor || '#957dad';
-    }
-
-    window.onload = function () {
-      syncInputsFromState();
-      renderMediaStrip();
-      selectDocPage('index');
-    };
+    window.addEventListener("DOMContentLoaded", () => {
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#save=")) {
+        try {
+          const data = decodeState(hash.slice(6));
+          applyProgress(data);
+          const box = document.getElementById("saveLinkBox");
+          if (box) box.value = window.location.href;
+          const status = document.getElementById("saveStatus");
+          if (status) status.textContent = "Progress loaded from link.";
+        } catch (err) {
+          console.warn("Could not read saved progress from URL:", err);
+        }
+      }
+    });
   </script>
 </body>
 </html>
